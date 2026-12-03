@@ -13,19 +13,19 @@ import com.revrobotics.ResetMode;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class DriveSubsystem extends SubsystemBase {
-    private final SparkMax leftMotor1 = new SparkMax(1, MotorType.kBrushed);
-    private final SparkMax leftMotor2 = new SparkMax(2, MotorType.kBrushed);
-    private final SparkMax rightMotor1 = new SparkMax(3, MotorType.kBrushed);
-    private final SparkMax rightMotor2 = new SparkMax(4, MotorType.kBrushed);
+    private final SparkMax leftMotor1 = new SparkMax(10, MotorType.kBrushed);
+    private final SparkMax leftMotor2 = new SparkMax(20, MotorType.kBrushed);
+    private final SparkMax rightMotor1 = new SparkMax(30, MotorType.kBrushed);
+    private final SparkMax rightMotor2 = new SparkMax(40, MotorType.kBrushed);
 
     public DriveSubsystem() {
         SparkMaxConfig leftConfig = new SparkMaxConfig();
-        leftConfig.inverted(false);
+        leftConfig.inverted(true);
         leftMotor1.configure(leftConfig, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
         leftMotor2.configure(leftConfig, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
         
         SparkMaxConfig rightConfig = new SparkMaxConfig();
-        rightConfig.inverted(true);
+        rightConfig.inverted(false);
         rightMotor1.configure(rightConfig, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
         rightMotor2.configure(rightConfig, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
     }
